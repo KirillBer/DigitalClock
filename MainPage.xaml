@@ -1,0 +1,157 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DigitalClock.MainPage"
+             BackgroundColor="Black">
+    
+    <ContentPage.Resources>
+        <!-- Стили для горизонтальной и вертикальной линии -->
+        <Style x:Key="HorizontalLine" TargetType="BoxView">
+            <Setter Property="Color" Value="Red" />
+            <Setter Property="HeightRequest" Value="2" />
+            <Setter Property="WidthRequest" Value="50" />
+            <Setter Property="Margin" Value="0,0,0,50" />
+        </Style>
+        <Style x:Key="VerticalLine" TargetType="BoxView">
+            <Setter Property="Color" Value="Red" />
+            <Setter Property="HeightRequest" Value="50" />
+            <Setter Property="WidthRequest" Value="2" />
+            <Setter Property="Margin" Value="2,2,2,2" />
+        </Style>
+
+        <!-- Стиль для разделителя в виде двух точек -->
+        <Style x:Key="Point" TargetType="BoxView">
+            <Setter Property="Color" Value="Red" />
+            <Setter Property="HeightRequest" Value="10" />
+            <Setter Property="WidthRequest" Value="10" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Margin" Value="0,22.5,0,22.5" />
+        </Style>
+    </ContentPage.Resources>
+
+
+
+    <!-- Объект "Цифровые часы" -->
+    <HorizontalStackLayout x:Name="DigitalClock" Spacing="20" VerticalOptions="Center" HorizontalOptions="Center">
+        <!-- ЧАСЫ -->
+        <HorizontalStackLayout x:Name="HoursContainer" Spacing="10">
+            <!-- Десятки в ЧАСЫ -->
+            <StackLayout x:Name="HoursTens" Orientation="Horizontal">
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                </StackLayout>
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                </StackLayout>
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                </StackLayout>
+            </StackLayout>
+            <!-- Единицы в ЧАСЫ -->
+            <StackLayout x:Name="HoursOnes" Orientation="Horizontal">
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                </StackLayout>
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                </StackLayout>
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                </StackLayout>
+            </StackLayout>
+        </HorizontalStackLayout>
+
+        <!-- Разделитель в виде двух точек -->
+        <VerticalStackLayout x:Name="Colon1">
+            <BoxView Style="{StaticResource Point}"/>
+            <BoxView Style="{StaticResource Point}"/>
+        </VerticalStackLayout>
+
+        <!-- МИНУТЫ -->
+        <HorizontalStackLayout x:Name="MinutesContainer" Spacing="10">
+            <!-- Десятки в МИНУТЫ -->
+            <StackLayout x:Name="MinutesTens" Orientation="Horizontal">
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                </StackLayout>
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                </StackLayout>
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                </StackLayout>
+            </StackLayout>
+            <!-- Единицы в МИНУТЫ -->
+            <StackLayout x:Name="MinutesOnes" Orientation="Horizontal">
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                </StackLayout>
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                </StackLayout>
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                </StackLayout>
+            </StackLayout>
+        </HorizontalStackLayout>
+        
+        <!-- Разделитель в виде двух точек -->
+        <VerticalStackLayout x:Name="Colon2">
+            <BoxView Style="{StaticResource Point}"/>
+            <BoxView Style="{StaticResource Point}"/>
+        </VerticalStackLayout>
+
+        <!-- СЕКУНДЫ -->
+        <HorizontalStackLayout x:Name="SecondsContainer" Spacing="10">
+            <!-- Десятки в СЕКУНДЫ -->
+            <StackLayout x:Name="SecondsTens" Orientation="Horizontal">
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                </StackLayout>
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                </StackLayout>
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                </StackLayout>
+            </StackLayout>
+            <!-- Единицы в СЕКУНДЫ -->
+            <StackLayout x:Name="SecondsOnes" Orientation="Horizontal">
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                </StackLayout>
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                    <BoxView Style="{StaticResource HorizontalLine}"/>
+                </StackLayout>
+                <StackLayout Orientation="Vertical">
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                    <BoxView Style="{StaticResource VerticalLine}"/>
+                </StackLayout>
+            </StackLayout>
+        </HorizontalStackLayout>
+
+    </HorizontalStackLayout>
+</ContentPage>
