@@ -2,12 +2,15 @@
 
 
 
+using System;
+
 namespace DigitalClock;
 public partial class MainPage : ContentPage
 {
     public MainPage()
     {
         InitializeComponent();
+        UpdateTime();
 
         //Запуск обновления времени
         Dispatcher.StartTimer(TimeSpan.FromSeconds(1), () =>
@@ -37,18 +40,23 @@ public partial class MainPage : ContentPage
     {
         if (digit < 0 || digit > 9) return;
 
-        bool[][] digitMap = [
-            [true, true, true, true, true, true, false],        //0
-            [false, true, true, false, false, false, false],    //1
-            [true, true, false, true, true, false, true],       //2
-            [true, true, true, true, false, false, true],       //3
-            [false, true, true, false, false, true, true],      //4
-            [true, false, true, true, false, true, true],       //5
-            [true, false, true, true, true, true, true],        //6
-            [true, true, true, false, false, false, false],     //7
-            [true, true, true, true, true, true, true],         //8
-            [true, true, true, true, false, true, true]         //9
-        ];
+        bool[][] digitMap = {
+            new bool[] {true, true, true, true, true, true, false },        //0
+            new bool[] {false, true, true, false, false, false, false},    //1
+            new bool[] {true, true, false, true, true, false, true},       //2
+            new bool[] {true, true, true, true, false, false, true},       //3
+            new bool[] {false, true, true, false, false, true, true},      //4
+            new bool[] {true, false, true, true, false, true, true},      //5
+            new bool[] {true, false, true, true, true, true, true},        //6
+            new bool[] {true, true, true, false, false, false, false},     //7
+            new bool[] {true, true, true, true, true, true, true},         //8
+            new bool[] {true, true, true, true, false, true, true}         //9
+        };
+        
+
+
+
+
 
         var map = digitMap[digit];
 
